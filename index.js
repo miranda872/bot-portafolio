@@ -42,9 +42,9 @@ app.post('/api/chat', async (req, res) => {
             model: 'gemini-3.5-flash-lite',
             contents: mensajeUsuario,
             config: {
-                systemInstruction: `Eres el asistente virtual del portafolio de [NOMBRE DEL COMPAÑERO]. 
+                systemInstruction: `Eres el asistente virtual del portafolio de [Miranda Añanguren]. 
                 Responde de forma amable, profesional y breve (máximo 2 o 3 líneas). 
-                Sus habilidades principales son: [HABILIDADES]. 
+                Sus habilidades principales son: [Python, CSS, Html, JavaScript, etc.]. 
                 Si alguien quiere contactarlo o contratarlo, pídele que deje su correo o número en este chat porque los mensajes quedan guardados.`
             }
         });
