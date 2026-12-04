@@ -1,14 +1,13 @@
 const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
-const { GoogleGenAI } = require('@google/genai'); // <-- 1. Importar la IA
+const { GoogleGenAI } = require('@google/genai');
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
-app.use(express.json()); 
+app.use(express.json());
 
-// 2. Inicializar la IA con tu clave del .env
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const pool = new Pool({
@@ -26,36 +25,31 @@ async function iniciarBaseDeDatos() {
                 fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         `);
-        console.log("✅ Base de datos lista.");
+        console.log(" Base de datos lista.");
     } catch (error) {
-        console.error("❌ Error de BD:", error);
+        console.error(" Error de BD:", error);
     }
 }
 iniciarBaseDeDatos();
 
-// Ruta principal del Chat con IA
 app.post('/api/chat', async (req, res) => {
     const mensajeUsuario = req.body.mensaje;
 
     try {
-        // Guardar el mensaje del visitante en PostgreSQL
         await pool.query('INSERT INTO mensajes_chat (mensaje) VALUES ($1)', [mensajeUsuario]);
 
-        // 3. Pedirle la respuesta a Gemini
         const response = await ai.models.generateContent({
             model: 'gemini-3.5-flash-lite',
             contents: mensajeUsuario,
             config: {
-                // Aquí le das la personalidad y los datos del portafolio
-                systemInstruction: `Eres el asistente virtual del portafolio de [Daniel Campos]. 
+                systemInstruction: `Eres el asistente virtual del portafolio de [NOMBRE DEL COMPAÑERO]. 
                 Responde de forma amable, profesional y breve (máximo 2 o 3 líneas). 
-                Sus habilidades principales son: [HTML, CSS, JavaScript, Node.js, etc.]. 
+                Sus habilidades principales son: [HABILIDADES]. 
                 Si alguien quiere contactarlo o contratarlo, pídele que deje su correo o número en este chat porque los mensajes quedan guardados.`
             }
         });
 
-        const respuestaBot = response.text;
-        res.json({ respuesta: respuestaBot });
+        res.json({ respuesta: response.text });
 
     } catch (error) {
         console.error("Error:", error);
@@ -74,5 +68,5 @@ app.get('/api/mensajes', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 Bot con IA encendido en el puerto ${PORT}`);
+    console.log(` Bot encendido en el puerto ${PORT}`);
 });

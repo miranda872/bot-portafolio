@@ -6,18 +6,10 @@
   "scripts": {
     "start": "node index.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/miranda872/bot-portafolio.git"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/miranda872/bot-portafolio/issues"
-  },
-  "homepage": "https://github.com/miranda872/bot-portafolio#readme",
   "dependencies": {
     "@google/genai": "^3.7.0",
     "cors": "^2.8.6",
